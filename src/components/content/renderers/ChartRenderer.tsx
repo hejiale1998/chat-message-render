@@ -2,7 +2,7 @@
  * Chart content renderer component using Recharts
  */
 
-import React, { useMemo } from 'react';
+import React, { useMemo } from "react";
 import {
   LineChart,
   Line,
@@ -19,16 +19,24 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-} from 'recharts';
-import { ContentRendererProps, ChartData } from '@/types/content';
-import { SkeletonLoader } from '../SkeletonLoader';
+} from "recharts";
+import { ContentRendererProps, ChartData } from "@/types/content";
+import { SkeletonLoader } from "../SkeletonLoader";
 
 /**
  * Color palette for charts
  */
 const CHART_COLORS = [
-  '#8884d8', '#82ca9d', '#ffc658', '#ff7300', '#00ff00',
-  '#0088fe', '#00c49f', '#ffbb28', '#ff8042', '#8dd1e1'
+  "#8884d8",
+  "#82ca9d",
+  "#ffc658",
+  "#ff7300",
+  "#00ff00",
+  "#0088fe",
+  "#00c49f",
+  "#ffbb28",
+  "#ff8042",
+  "#8dd1e1",
 ];
 
 /**
@@ -38,25 +46,25 @@ function parseChartData(content: string): ChartData | null {
   try {
     // Try to parse as JSON first
     const parsed = JSON.parse(content);
-    
+
     // Validate the structure
-    if (parsed && typeof parsed === 'object' && Array.isArray(parsed.data)) {
+    if (parsed && typeof parsed === "object" && Array.isArray(parsed.data)) {
       return {
-        type: parsed.type || 'line',
+        type: parsed.type || "line",
         data: parsed.data,
-        xKey: parsed.xKey || 'x',
-        yKey: parsed.yKey || 'y',
+        xKey: parsed.xKey || "x",
+        yKey: parsed.yKey || "y",
         title: parsed.title,
         description: parsed.description,
       };
     }
   } catch (error) {
     // If JSON parsing fails, try to parse as simple CSV-like format
-    const lines = content.trim().split('\n');
+    const lines = content.trim().split("\n");
     if (lines.length > 1) {
-      const headers = lines[0].split(',').map(h => h.trim());
-      const data = lines.slice(1).map(line => {
-        const values = line.split(',').map(v => v.trim());
+      const headers = lines[0].split(",").map((h) => h.trim());
+      const data = lines.slice(1).map((line) => {
+        const values = line.split(",").map((v) => v.trim());
         const row: Record<string, any> = {};
         headers.forEach((header, index) => {
           const value = values[index];
@@ -67,7 +75,7 @@ function parseChartData(content: string): ChartData | null {
       });
 
       return {
-        type: 'line',
+        type: "line",
         data,
         xKey: headers[0],
         yKey: headers[1],
@@ -81,7 +89,7 @@ function parseChartData(content: string): ChartData | null {
 /**
  * Renders different types of charts based on the chart data
  */
-export function ChartRenderer({ block }: ContentRendererProps) {
+export const ChartRenderer = React.memo(({ block }: ContentRendererProps) => {
   const chartData = useMemo(() => {
     if (!block.isComplete || !block.content.trim()) {
       return null;
@@ -98,7 +106,9 @@ export function ChartRenderer({ block }: ContentRendererProps) {
   if (!chartData) {
     return (
       <div className="my-4 p-4 border border-red-200 dark:border-red-700 rounded-lg bg-red-50 dark:bg-red-900/20">
-        <h4 className="text-red-800 dark:text-red-200 font-medium mb-2">Chart Error</h4>
+        <h4 className="text-red-800 dark:text-red-200 font-medium mb-2">
+          Chart Error
+        </h4>
         <p className="text-red-600 dark:text-red-300 text-sm">
           Unable to parse chart data. Expected JSON format with data array.
         </p>
@@ -123,7 +133,7 @@ export function ChartRenderer({ block }: ContentRendererProps) {
     };
 
     switch (type) {
-      case 'bar':
+      case "bar":
         return (
           <BarChart {...commonProps}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -135,7 +145,7 @@ export function ChartRenderer({ block }: ContentRendererProps) {
           </BarChart>
         );
 
-      case 'area':
+      case "area":
         return (
           <AreaChart {...commonProps}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -153,7 +163,7 @@ export function ChartRenderer({ block }: ContentRendererProps) {
           </AreaChart>
         );
 
-      case 'pie':
+      case "pie":
         return (
           <PieChart>
             <Pie
@@ -161,20 +171,25 @@ export function ChartRenderer({ block }: ContentRendererProps) {
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+              label={({ name, percent }) =>
+                `${name} ${(percent * 100).toFixed(0)}%`
+              }
               outerRadius={80}
               fill="#8884d8"
               dataKey={yKey}
             >
               {data.map((_, index) => (
-                <Cell key={`cell-${index}`} fill={CHART_COLORS[index % CHART_COLORS.length]} />
+                <Cell
+                  key={`cell-${index}`}
+                  fill={CHART_COLORS[index % CHART_COLORS.length]}
+                />
               ))}
             </Pie>
             <Tooltip />
           </PieChart>
         );
 
-      case 'line':
+      case "line":
       default:
         return (
           <LineChart {...commonProps}>
@@ -214,4 +229,4 @@ export function ChartRenderer({ block }: ContentRendererProps) {
       </div>
     </div>
   );
-}
+});

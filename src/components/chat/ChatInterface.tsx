@@ -1,12 +1,12 @@
 /**
  * Main chat interface component that orchestrates the entire chat experience
  */
-'use client';
-import React from 'react';
-import { useChat } from '@/hooks/useChat';
-import { MessageList } from './MessageList';
-import { ChatInput } from './ChatInput';
-import { Button } from '@/components/ui/Button';
+"use client";
+import React from "react";
+import { useChat } from "@/hooks/useChat";
+import { MessageList } from "./MessageList";
+import { ChatInput } from "./ChatInput";
+import { Button } from "@/components/ui/Button";
 
 /**
  * Complete chat interface with header, messages, and input
@@ -29,16 +29,7 @@ export function ChatInterface() {
    */
   const handleBlockUpdate = (blockId: string, updates: any) => {
     // Future: Handle real-time block updates
-    console.log('Block update:', blockId, updates);
-  };
-
-  /**
-   * Handle demo scenario trigger
-   */
-  const handleTriggerDemo = (scenario: string) => {
-    // Simulate sending a message that triggers the demo scenario
-    const demoMessage = `Demo: ${scenario}`;
-    sendMessage(demoMessage);
+    console.log("Block update:", blockId, updates);
   };
 
   return (
@@ -79,13 +70,18 @@ export function ChatInterface() {
             {/* Connection status indicator */}
             <div className="flex items-center space-x-3 px-3 py-2 rounded-full bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm border border-white/20 dark:border-gray-700/50">
               <div className="relative">
-                <div className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  connectionState === 'connected' ? 'bg-emerald-500 shadow-lg shadow-emerald-500/50' :
-                  connectionState === 'connecting' ? 'bg-amber-500 shadow-lg shadow-amber-500/50 animate-pulse' :
-                  connectionState === 'error' ? 'bg-red-500 shadow-lg shadow-red-500/50' :
-                  'bg-gray-400 shadow-lg shadow-gray-400/50'
-                }`} />
-                {connectionState === 'connected' && (
+                <div
+                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                    connectionState === "connected"
+                      ? "bg-emerald-500 shadow-lg shadow-emerald-500/50"
+                      : connectionState === "connecting"
+                      ? "bg-amber-500 shadow-lg shadow-amber-500/50 animate-pulse"
+                      : connectionState === "error"
+                      ? "bg-red-500 shadow-lg shadow-red-500/50"
+                      : "bg-gray-400 shadow-lg shadow-gray-400/50"
+                  }`}
+                />
+                {connectionState === "connected" && (
                   <div className="absolute inset-0 w-3 h-3 bg-emerald-500 rounded-full animate-ping opacity-75"></div>
                 )}
               </div>
@@ -184,11 +180,11 @@ export function ChatInterface() {
       <ChatInput
         onSendMessage={sendMessage}
         isLoading={isLoading}
-        disabled={connectionState === 'error'}
+        disabled={connectionState === "error"}
         placeholder={
-          connectionState === 'error' 
-            ? 'Connection error - please retry'
-            : 'Type your message...'
+          connectionState === "error"
+            ? "Connection error - please retry"
+            : "Type your message..."
         }
       />
     </div>
