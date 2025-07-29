@@ -5,36 +5,43 @@
 /**
  * Supported content types for rendering
  */
-export type ContentType = 'markdown' | 'chart' | 'image' | 'table' | 'code' | 'thinking' | 'mcp_tool';
+export type ContentType =
+  | "markdown"
+  | "chart"
+  | "image"
+  | "table"
+  | "code"
+  | "thinking"
+  | "mcp_tool";
 
 /**
  * Content markers used to identify different content types
  */
 export const CONTENT_MARKERS = {
   CHART: {
-    START: '[CONTENT_START_CHART]',
-    END: '[CONTENT_END_CHART]'
+    START: "[CONTENT_START_CHART]",
+    END: "[CONTENT_END_CHART]",
   },
   IMAGE: {
-    START: '[CONTENT_START_IMAGE]',
-    END: '[CONTENT_END_IMAGE]'
+    START: "[CONTENT_START_IMAGE]",
+    END: "[CONTENT_END_IMAGE]",
   },
   TABLE: {
-    START: '[CONTENT_START_TABLE]',
-    END: '[CONTENT_END_TABLE]'
+    START: "[CONTENT_START_TABLE]",
+    END: "[CONTENT_END_TABLE]",
   },
   CODE: {
-    START: '[CONTENT_START_CODE]',
-    END: '[CONTENT_END_CODE]'
+    START: "[CONTENT_START_CODE]",
+    END: "[CONTENT_END_CODE]",
   },
   THINKING: {
-    START: '[CONTENT_START_THINKING]',
-    END: '[CONTENT_END_THINKING]'
+    START: "[CONTENT_START_THINKING]",
+    END: "[CONTENT_END_THINKING]",
   },
   MCP_TOOL: {
-    START: '[CONTENT_START_MCP_TOOL]',
-    END: '[CONTENT_END_MCP_TOOL]'
-  }
+    START: "[CONTENT_START_MCP_TOOL]",
+    END: "[CONTENT_END_MCP_TOOL]",
+  },
 } as const;
 
 /**
@@ -52,7 +59,7 @@ export interface ContentBlock {
  * Chart data structure for chart rendering
  */
 export interface ChartData {
-  type: 'line' | 'bar' | 'pie' | 'area';
+  type: "line" | "bar" | "pie" | "area";
   data: Array<Record<string, any>>;
   xKey?: string;
   yKey?: string;

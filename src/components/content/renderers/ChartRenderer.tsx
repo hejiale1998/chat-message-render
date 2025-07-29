@@ -2,7 +2,7 @@
  * Chart content renderer component using Recharts
  */
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import {
   LineChart,
   Line,

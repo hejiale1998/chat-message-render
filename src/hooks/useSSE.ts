@@ -1,20 +1,23 @@
 /**
  * Custom hook for handling Server-Sent Events (SSE) connections
  */
-'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { fetchEventSource } from '@microsoft/fetch-event-source';
-import { SSEMessage, SSEConnectionState, SSEConfig } from '@/types/sse';
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { fetchEventSource } from "@microsoft/fetch-event-source";
+import { SSEMessage, SSEConnectionState, SSEConfig } from "@/types/sse";
 
 /**
  * Hook for managing SSE connections with automatic reconnection and error handling
  */
 export function useSSE() {
-  const [connectionState, setConnectionState] = useState<SSEConnectionState>('disconnected');
+  const [connectionState, setConnectionState] =
+    useState<SSEConnectionState>("disconnected");
   const [error, setError] = useState<string | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const messageHandlerRef = useRef<((message: SSEMessage) => void) | null>(null);
+  const messageHandlerRef = useRef<((message: SSEMessage) => void) | null>(
+    null
+  );
 
   /**
    * Connect to SSE endpoint
@@ -26,24 +29,29 @@ export function useSSE() {
     const abortController = new AbortController();
     abortControllerRef.current = abortController;
 
-    setConnectionState('connecting');
+    setConnectionState("connecting");
     setError(null);
 
     try {
       await fetchEventSource(config.url, {
         signal: abortController.signal,
         headers: {
-          'Accept': 'text/event-stream',
-          'Cache-Control': 'no-cache',
+          Accept: "text/event-stream",
+          "Cache-Control": "no-cache",
           ...config.headers,
         },
-        
+
         onopen: async (response) => {
-          if (response.ok && response.headers.get('content-type')?.includes('text/event-stream')) {
-            setConnectionState('connected');
+          if (
+            response.ok &&
+            response.headers.get("content-type")?.includes("text/event-stream")
+          ) {
+            setConnectionState("connected");
             config.onOpen?.();
           } else {
-            throw new Error(`Failed to connect: ${response.status} ${response.statusText}`);
+            throw new Error(
+              `Failed to connect: ${response.status} ${response.statusText}`
+            );
           }
         },
 
@@ -52,17 +60,17 @@ export function useSSE() {
             const message: SSEMessage = JSON.parse(event.data);
             messageHandlerRef.current?.(message);
           } catch (parseError) {
-            console.error('Failed to parse SSE message:', parseError);
-            setError('Failed to parse server message');
+            console.error("Failed to parse SSE message:", parseError);
+            setError("Failed to parse server message");
           }
         },
 
         onerror: (err) => {
-          console.error('SSE connection error:', err);
-          setConnectionState('error');
-          setError(err.message || 'Connection error occurred');
+          console.error("SSE connection error:", err);
+          setConnectionState("error");
+          setError(err.message || "Connection error occurred");
           config.onError?.(err);
-          
+
           // Attempt to reconnect after a delay
           reconnectTimeoutRef.current = setTimeout(() => {
             if (!abortController.signal.aborted) {
@@ -72,15 +80,15 @@ export function useSSE() {
         },
 
         onclose: () => {
-          setConnectionState('disconnected');
+          setConnectionState("disconnected");
           config.onClose?.();
-        }
+        },
       });
     } catch (err) {
       const error = err as Error;
-      console.error('Failed to establish SSE connection:', error);
-      setConnectionState('error');
-      setError(error.message || 'Failed to connect to server');
+      console.error("Failed to establish SSE connection:", error);
+      setConnectionState("error");
+      setError(error.message || "Failed to connect to server");
       config.onError?.(error);
     }
   }, []);
@@ -99,16 +107,19 @@ export function useSSE() {
       reconnectTimeoutRef.current = null;
     }
 
-    setConnectionState('disconnected');
+    setConnectionState("disconnected");
     setError(null);
   }, []);
 
   /**
    * Set message handler
    */
-  const setMessageHandler = useCallback((handler: (message: SSEMessage) => void) => {
-    messageHandlerRef.current = handler;
-  }, []);
+  const setMessageHandler = useCallback(
+    (handler: (message: SSEMessage) => void) => {
+      messageHandlerRef.current = handler;
+    },
+    []
+  );
 
   /**
    * Cleanup on unmount

@@ -64,213 +64,113 @@ const DEMO_TABLE_DATA = {
     ["Eva Brown", "Tech", "$95,000", "$85,000", "112%"],
   ],
 };
-
-const DEMO_IMAGE_URLS = [
-  "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&h=400&fit=crop",
-  "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&h=400&fit=crop",
-  "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=400&fit=crop",
-];
-
 /**
  * Demo content scenarios
  */
-const DEMO_SCENARIOS = [
-  {
-    name: "markdown_only",
-    content: [
-      "Hello! I can help you with various tasks.",
-      "\n\n## Features\n\n",
-      "- **Markdown rendering** with full GitHub Flavored Markdown support\n",
-      "- **Chart generation** with interactive visualizations\n",
-      "- **Real-time streaming** for responsive user experience\n\n",
-      "What would you like to explore today?",
+const content = [
+  "# Interactive Dashboard Demo\n\n",
+  "Welcome to the interactive dashboard!\n\n",
+  "## Executive Summary\n",
+  "**Q3 Performance Highlights**\n\n",
+  "- **Total Revenue**: $550,000 (12% above target)\n",
+  "- **New Customers**: 1,250 (+28% vs Q2)\n",
+  "- **Average Deal Size**: $8,500 (+15% growth)\n\n",
+  "## Key Visualizations\n\n",
+  "### Revenue Trends\n",
+  "[CONTENT_START_CHART]",
+  JSON.stringify(DEMO_CHART_DATA, null, 2),
+  "[CONTENT_END_CHART]",
+  "\n\n### Category Performance\n",
+  "[CONTENT_START_CHART]",
+  JSON.stringify(DEMO_CHART_DATA_BAR, null, 2),
+  "[CONTENT_END_CHART]",
+  "\n\n### Market Position\n",
+  "[CONTENT_START_CHART]",
+  JSON.stringify(DEMO_CHART_DATA_PIE, null, 2),
+  "[CONTENT_END_CHART]",
+  "\n\n## Detailed Breakdown\n",
+  "### Employee Performance Table\n",
+  "[CONTENT_START_TABLE]",
+  JSON.stringify(DEMO_TABLE_DATA, null, 2),
+  "[CONTENT_END_TABLE]",
+  "\n\n### Code for Analysis\n",
+  "[CONTENT_START_CODE]",
+  '# Python script for Q3 analysis\nimport pandas as pd\nimport numpy as np\n\n# Load Q3 data\nq3_data = pd.read_csv("q3_sales.csv")\n\n# Calculate key metrics\ntotal_revenue = q3_data["revenue"].sum()\navg_deal_size = q3_data["deal_size"].mean()\ngrowth_rate = ((total_revenue - q2_revenue) / q2_revenue) * 100\n\nprint(f"Q3 Revenue: ${total_revenue:,.0f}")\nprint(f"Growth Rate: {growth_rate:.1f}%")\nprint(f"Avg Deal Size: ${avg_deal_size:,.0f}")',
+  "[CONTENT_END_CODE]",
+  "\n\n### 四步骤思维链演示\n",
+  "让我为您展示一个使用JSON数组格式的完整四步骤思维过程：\n\n",
+  "## 思维链数据（JSON数组格式）\n",
+  "[CONTENT_START_THINKING]",
+  JSON.stringify(
+    [
+      {
+        step: 1,
+        type: "analysis",
+        title: "问题分析",
+        content:
+          "正在分析用户的需求：用户想要美化MCP调用组件和思维链样式，要求现代化、交互性强的设计，需要展示清晰的思考步骤。当前挑战：如何在现有架构中集成新组件，如何保持性能的同时增加视觉效果，如何确保响应式设计兼容性。",
+      },
+      {
+        step: 2,
+        type: "planning",
+        title: "方案规划",
+        content:
+          "基于分析结果，制定了以下计划：技术选型：React + TypeScript确保类型安全，Tailwind CSS实现现代化样式，Lucide React提供高质量图标，Framer Motion添加流畅动画。架构设计：可复用的组件设计模式，响应式布局系统，深色模式支持，无障碍访问优化。",
+      },
+      {
+        step: 3,
+        type: "design",
+        title: "设计实现",
+        content:
+          "具体设计要素：视觉设计：渐变背景营造现代感，步骤指示器提供清晰导航，图标系统增强可识别性，卡片式布局提升层次感。交互设计：可折叠内容区域，悬停效果和过渡动画，键盘导航支持，触摸设备优化。",
+      },
+      {
+        step: 4,
+        type: "validation",
+        title: "测试验证",
+        content:
+          "测试验证结果：功能测试：✅所有交互功能正常工作，✅响应式布局在不同屏幕尺寸下表现良好，✅深色模式切换无缝过渡，✅键盘导航完全可用。性能测试：✅组件渲染性能优异，✅动画流畅无卡顿，✅内存使用合理无泄漏。用户体验：✅视觉反馈清晰直观，✅操作逻辑符合用户预期，✅信息架构清晰易懂。",
+      },
     ],
-  },
-  {
-    name: "markdown_with_chart",
-    content: [
-      "Here's an analysis of the sales data:\n\n",
-      "## Sales Performance Report\n\n",
-      "The data shows interesting trends over the past 6 months.\n\n",
-      "[CON",
-      "TENT",
-      "_STA",
-      "RT_",
-      "CHART]",
-      JSON.stringify(DEMO_CHART_DATA, null, 2),
-      "[CONTENT_EN",
-      "D_CHART]",
-      "\n\n**Key Insights:**\n",
-      "- Peak performance in May with 6,000 sales\n",
-      "- Consistent performance above target\n",
-      "- Growth trend visible from February onwards",
-    ],
-  },
-  {
-    name: "multiple_content_types",
-    content: [
-      "Let me show you different content types:\n\n",
-      "## 1. Regular Markdown\n",
-      "This is regular markdown content with **bold** and *italic* text.\n\n",
-      "## 2. Chart Visualization\n",
-      "[CONTENT_START_CHART]",
-      JSON.stringify(DEMO_CHART_DATA, null, 2),
-      "[CONTENT_END_CHART]",
-      "\n## 3. Code Block\n",
-      "[CONTENT_START_CODE]",
-      'function greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet("World"));',
-      "[CONTENT_END_CODE]",
-      "\n## 4. Thinking Process\n",
-      "[CONTENT_START_THINKING]",
-      "Let me think about this step by step:\n1. First, I need to analyze the data\n2. Then identify patterns\n3. Finally, provide insights",
-      "[CONTENT_END_THINKING]",
-      "\nThat covers the main content types!",
-    ],
-  },
-  {
-    name: "all_content_types_complete",
-    content: [
-      "# Complete Content Types Demo\n\n",
-      "Here's a comprehensive demonstration of all supported content types:\n\n",
-      "## 1. Line Chart\n",
-      "[CONTENT_START_CHART]",
-      JSON.stringify(DEMO_CHART_DATA, null, 2),
-      "[CONTENT_END_CHART]",
-      "\n\n## 2. Bar Chart\n",
-      "[CONTENT_START_CHART]",
-      JSON.stringify(DEMO_CHART_DATA_BAR, null, 2),
-      "[CONTENT_END_CHART]",
-      "\n\n## 3. Pie Chart\n",
-      "[CONTENT_START_CHART]",
-      JSON.stringify(DEMO_CHART_DATA_PIE, null, 2),
-      "[CONTENT_END_CHART]",
-      "\n\n## 4. Data Table\n",
-      "[CONTENT_START_TABLE]",
-      JSON.stringify(DEMO_TABLE_DATA, null, 2),
-      "[CONTENT_END_TABLE]",
-      "\n\n## 5. Code Examples\n",
-      "### Python Data Analysis\n",
-      "[CONTENT_START_CODE]",
-      'import pandas as pd\nimport matplotlib.pyplot as plt\n\n# Load sales data\ndf = pd.read_csv("sales_data.csv")\n\n# Calculate monthly totals\nmonthly_sales = df.groupby("month")["sales"].sum()\n\n# Create visualization\nplt.figure(figsize=(10, 6))\nmonthly_sales.plot(kind="bar")\nplt.title("Monthly Sales Performance")\nplt.xlabel("Month")\nplt.ylabel("Sales")\nplt.show()',
-      "[CONTENT_END_CODE]",
-      "\n### JavaScript Frontend\n",
-      "[CONTENT_START_CODE]",
-      "async function fetchSalesData() {\n  try {\n    const response = await fetch('/api/sales');\n    const data = await response.json();\n    \n    return data.map(item => ({\n      month: item.month,\n      sales: parseFloat(item.sales)\n    }));\n  } catch (error) {\n    console.error(\"Error fetching sales data:\", error);\n    return [];\n  }\n}",
-      "[CONTENT_END_CODE]",
-      "\n## 6. Image Gallery\n",
-      "[CONTENT_START_IMAGE]",
-      JSON.stringify({
-        url: DEMO_IMAGE_URLS[0],
-        alt: "Modern office workspace",
-      }),
-      "[CONTENT_END_IMAGE]",
-      "\n\n[CONTENT_START_IMAGE]",
-      JSON.stringify({ url: DEMO_IMAGE_URLS[1], alt: "Team collaboration" }),
-      "[CONTENT_END_IMAGE]",
-      "\n\n[CONTENT_START_IMAGE]",
-      JSON.stringify({ url: DEMO_IMAGE_URLS[2], alt: "Data visualization" }),
-      "[CONTENT_END_IMAGE]",
-      "\n\n## 7. Thinking Process\n",
-      "[CONTENT_START_THINKING]",
-      "Analyzing the comprehensive dataset:\n\n1. **Data Overview**: We have sales data spanning 6 months with clear trends\n2. **Key Patterns**: \n   - Consistent growth from Feb to May\n   - Above-target performance throughout\n   - Seasonal variations visible\n\n3. **Recommendations**:\n   - Investigate May peak factors for replication\n   - Address February dip causes\n   - Consider Q4 projections based on trends\n\n4. **Next Steps**:\n   - Deep dive into regional performance\n   - Analyze product category contributions\n   - Predict Q4 outcomes",
-      "[CONTENT_END_THINKING]",
-      "\n\n## 8. MCP Tool Usage\n",
-      "[CONTENT_START_MCP_TOOL]",
-      JSON.stringify(
-        {
-          tool: "sales_analyzer",
-          action: "generate_report",
-          parameters: {
-            period: "Q3-2024",
-            metrics: ["revenue", "growth", "target_achievement"],
-            format: "executive_summary",
-          },
-          result: {
-            status: "success",
-            summary: "Q3 2024 exceeded targets by 12% with $550K revenue",
-            insights: [
-              "Electronics category drove 45% of total revenue",
-              "New customer acquisition up 28% vs Q2",
-              "Average deal size increased to $8,500",
-            ],
-          },
+    null,
+    2
+  ),
+  "[CONTENT_END_THINKING]",
+  "\n\n",
+  "## 总结\n",
+  "思维链演示完成！这个JSON数组格式的四步骤思考过程展示了结构化的AI思维过程，每个步骤都包含类型、标题和详细内容，便于前端组件解析和渲染。\n\n",
+  "### Real-time Insights\n",
+  "\n\n### Generated Report\n",
+  "[CONTENT_START_MCP_TOOL]",
+  JSON.stringify(
+    {
+      tool: "dashboard_generator",
+      action: "create_executive_report",
+      parameters: {
+        quarter: "Q3-2024",
+        include_forecasts: true,
+        format: "presentation",
+      },
+      result: {
+        status: "completed",
+        slides_generated: 12,
+        key_metrics: {
+          revenue: 550000,
+          growth: 12.2,
+          customer_satisfaction: 94.5,
         },
-        null,
-        2
-      ),
-      "[CONTENT_END_MCP_TOOL]",
-      "\n\nThis comprehensive demo showcases all available content rendering capabilities!",
-    ],
-  },
-  {
-    name: "interactive_dashboard",
-    content: [
-      "# Interactive Dashboard Demo\n\n",
-      "Welcome to the interactive dashboard!\n\n",
-      "## Executive Summary\n",
-      "**Q3 Performance Highlights**\n\n",
-      "- **Total Revenue**: $550,000 (12% above target)\n",
-      "- **New Customers**: 1,250 (+28% vs Q2)\n",
-      "- **Average Deal Size**: $8,500 (+15% growth)\n\n",
-      "## Key Visualizations\n\n",
-      "### Revenue Trends\n",
-      "[CONTENT_START_CHART]",
-      JSON.stringify(DEMO_CHART_DATA, null, 2),
-      "[CONTENT_END_CHART]",
-      "\n\n### Category Performance\n",
-      "[CONTENT_START_CHART]",
-      JSON.stringify(DEMO_CHART_DATA_BAR, null, 2),
-      "[CONTENT_END_CHART]",
-      "\n\n### Market Position\n",
-      "[CONTENT_START_CHART]",
-      JSON.stringify(DEMO_CHART_DATA_PIE, null, 2),
-      "[CONTENT_END_CHART]",
-      "\n\n## Detailed Breakdown\n",
-      "### Employee Performance Table\n",
-      "[CONTENT_START_TABLE]",
-      JSON.stringify(DEMO_TABLE_DATA, null, 2),
-      "[CONTENT_END_TABLE]",
-      "\n\n### Code for Analysis\n",
-      "[CONTENT_START_CODE]",
-      '# Python script for Q3 analysis\nimport pandas as pd\nimport numpy as np\n\n# Load Q3 data\nq3_data = pd.read_csv("q3_sales.csv")\n\n# Calculate key metrics\ntotal_revenue = q3_data["revenue"].sum()\navg_deal_size = q3_data["deal_size"].mean()\ngrowth_rate = ((total_revenue - q2_revenue) / q2_revenue) * 100\n\nprint(f"Q3 Revenue: ${total_revenue:,.0f}")\nprint(f"Growth Rate: {growth_rate:.1f}%")\nprint(f"Avg Deal Size: ${avg_deal_size:,.0f}")',
-      "[CONTENT_END_CODE]",
-      "\n\n### Real-time Insights\n",
-      "[CONTENT_START_THINKING]",
-      "Processing dashboard insights:\n\n1. **Revenue Analysis**: $550K exceeded $490K target by 12.2%\n2. **Growth Drivers**: Electronics (+45%), B2B segment (+38%)\n3. **Risk Factors**: Seasonal dip in September, increased competition\n4. **Opportunities**: Holiday season Q4 projection shows 20% potential growth\n5. **Action Items**: \n   - Increase marketing spend for Q4 push\n   - Focus on high-margin electronics\n   - Expand B2B outreach programs",
-      "[CONTENT_END_THINKING]",
-      "\n\n### Generated Report\n",
-      "[CONTENT_START_MCP_TOOL]",
-      JSON.stringify(
-        {
-          tool: "dashboard_generator",
-          action: "create_executive_report",
-          parameters: {
-            quarter: "Q3-2024",
-            include_forecasts: true,
-            format: "presentation",
-          },
-          result: {
-            status: "completed",
-            slides_generated: 12,
-            key_metrics: {
-              revenue: 550000,
-              growth: 12.2,
-              customer_satisfaction: 94.5,
-            },
-            recommendations: [
-              "Increase Q4 marketing budget by 15%",
-              "Launch new electronics product line",
-              "Implement customer retention program",
-            ],
-          },
-        },
-        null,
-        2
-      ),
-      "[CONTENT_END_MCP_TOOL]",
-      "\n\nDashboard analysis complete! 🚀",
-    ],
-  },
+        recommendations: [
+          "Increase Q4 marketing budget by 15%",
+          "Launch new electronics product line",
+          "Implement customer retention program",
+        ],
+      },
+    },
+    null,
+    2
+  ),
+  "[CONTENT_END_MCP_TOOL]",
+  "\n\nDashboard analysis complete! 🚀",
 ];
 
 /**
@@ -284,13 +184,6 @@ function delay(ms: number): Promise<void> {
  * GET handler for SSE streaming
  */
 export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const scenario = searchParams.get("scenario") || "markdown_with_chart";
-
-  // Find the demo scenario or default to the first one
-  const demoScenario =
-    DEMO_SCENARIOS.find((s) => s.name === scenario) || DEMO_SCENARIOS[4];
-
   // Create a readable stream for SSE
   const stream = new ReadableStream({
     async start(controller) {
@@ -311,7 +204,7 @@ export async function GET(request: NextRequest) {
         await delay(500);
 
         // Send content chunks with realistic delays
-        for (const chunk of demoScenario.content) {
+        for (const chunk of content) {
           sendMessage("content", chunk);
           // Vary delay based on chunk size for realism
           const delayMs = Math.min(Math.max(chunk.length * 20, 100), 800);
