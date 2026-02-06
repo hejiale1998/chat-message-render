@@ -2,8 +2,8 @@
  * Content processing utilities for parsing and splitting content by markers
  */
 
-import { v4 as uuidv4 } from 'uuid';
-import { ContentBlock, ContentType, CONTENT_MARKERS } from '@/types/content';
+import { v4 as uuidv4 } from "uuid";
+import { ContentBlock, ContentType, CONTENT_MARKERS } from "@/types/content";
 
 /**
  * Marker configuration for content type detection
@@ -18,18 +18,45 @@ interface MarkerConfig {
  * All supported content markers
  */
 const ALL_MARKERS: MarkerConfig[] = [
-  { start: CONTENT_MARKERS.CHART.START, end: CONTENT_MARKERS.CHART.END, type: 'chart' },
-  { start: CONTENT_MARKERS.IMAGE.START, end: CONTENT_MARKERS.IMAGE.END, type: 'image' },
-  { start: CONTENT_MARKERS.TABLE.START, end: CONTENT_MARKERS.TABLE.END, type: 'table' },
-  { start: CONTENT_MARKERS.CODE.START, end: CONTENT_MARKERS.CODE.END, type: 'code' },
-  { start: CONTENT_MARKERS.THINKING.START, end: CONTENT_MARKERS.THINKING.END, type: 'thinking' },
-  { start: CONTENT_MARKERS.MCP_TOOL.START, end: CONTENT_MARKERS.MCP_TOOL.END, type: 'mcp_tool' },
+  {
+    start: CONTENT_MARKERS.CHART.START,
+    end: CONTENT_MARKERS.CHART.END,
+    type: "chart",
+  },
+  {
+    start: CONTENT_MARKERS.IMAGE.START,
+    end: CONTENT_MARKERS.IMAGE.END,
+    type: "image",
+  },
+  {
+    start: CONTENT_MARKERS.TABLE.START,
+    end: CONTENT_MARKERS.TABLE.END,
+    type: "table",
+  },
+  {
+    start: CONTENT_MARKERS.CODE.START,
+    end: CONTENT_MARKERS.CODE.END,
+    type: "code",
+  },
+  {
+    start: CONTENT_MARKERS.THINKING.START,
+    end: CONTENT_MARKERS.THINKING.END,
+    type: "thinking",
+  },
+  {
+    start: CONTENT_MARKERS.MCP_TOOL.START,
+    end: CONTENT_MARKERS.MCP_TOOL.END,
+    type: "mcp_tool",
+  }
 ];
 
 /**
  * Find the next marker in the content
  */
-function findNextMarker(content: string, startIndex: number = 0): {
+function findNextMarker(
+  content: string,
+  startIndex: number = 0
+): {
   marker: MarkerConfig;
   index: number;
   isStart: boolean;
@@ -60,7 +87,7 @@ function findNextMarker(content: string, startIndex: number = 0): {
     return {
       marker: closestMarker,
       index: closestIndex,
-      isStart
+      isStart,
     };
   }
 
@@ -73,7 +100,10 @@ function findNextMarker(content: string, startIndex: number = 0): {
 export function processContent(content: string): ContentBlock[] {
   const blocks: ContentBlock[] = [];
   let currentIndex = 0;
-  const openBlocks: Map<ContentType, { startIndex: number; marker: MarkerConfig;blockId?:string }> = new Map();
+  const openBlocks: Map<
+    ContentType,
+    { startIndex: number; marker: MarkerConfig; blockId?: string }
+  > = new Map();
 
   while (currentIndex < content.length) {
     const nextMarker = findNextMarker(content, currentIndex);
@@ -90,13 +120,13 @@ export function processContent(content: string): ContentBlock[] {
             break;
           }
         }
-        
+
         if (!isPartOfSpecialBlock) {
           blocks.push({
             id: uuidv4(),
-            type: 'markdown',
+            type: "markdown",
             content: remainingContent,
-            isComplete: true
+            isComplete: true,
           });
         }
       }
@@ -111,20 +141,20 @@ export function processContent(content: string): ContentBlock[] {
       if (beforeContent) {
         blocks.push({
           id: uuidv4(),
-          type: 'markdown',
+          type: "markdown",
           content: beforeContent,
-          isComplete: true
+          isComplete: true,
         });
       }
 
       // Start a new special content block with loading state
       const blockId = uuidv4();
-      openBlocks.set(marker.type, { 
-        startIndex: index + marker.start.length, 
+      openBlocks.set(marker.type, {
+        startIndex: index + marker.start.length,
         marker,
-        blockId 
+        blockId,
       });
-      
+
       // Immediately create a loading block
       // blocks.push({
       //   id: blockId,
@@ -133,7 +163,7 @@ export function processContent(content: string): ContentBlock[] {
       //   isComplete: false,
       //   isLoading: true
       // });
-      
+
       currentIndex = index + marker.start.length;
     } else {
       // End marker found
@@ -141,15 +171,17 @@ export function processContent(content: string): ContentBlock[] {
       if (openBlock) {
         // Find the existing loading block and update it with actual content
         const blockContent = content.slice(openBlock.startIndex, index).trim();
-        const loadingBlockIndex = blocks.findIndex(block => block.id === openBlock.blockId);
-        
+        const loadingBlockIndex = blocks.findIndex(
+          (block) => block.id === openBlock.blockId
+        );
+
         if (loadingBlockIndex !== -1) {
           // Update the existing loading block with actual content
           blocks[loadingBlockIndex] = {
             ...blocks[loadingBlockIndex],
             content: blockContent,
             isComplete: true,
-            isLoading: false
+            isLoading: false,
           };
         } else {
           // Fallback: create new block if somehow the loading block was lost
@@ -157,7 +189,7 @@ export function processContent(content: string): ContentBlock[] {
             id: uuidv4(),
             type: marker.type,
             content: blockContent,
-            isComplete: true
+            isComplete: true,
           });
         }
 
@@ -178,7 +210,7 @@ export function processContent(content: string): ContentBlock[] {
       type,
       content: blockContent,
       isComplete: false,
-      isLoading: true
+      isLoading: true,
     });
   }
 
@@ -200,8 +232,8 @@ export function updateContentBlocks(
 /**
  * Check if content contains any special markers
  */
-export function hasSpecialMarkers(content: string): boolean {
-  return ALL_MARKERS.some(marker => 
-    content.includes(marker.start) || content.includes(marker.end)
-  );
-}
+// export function hasSpecialMarkers(content: string): boolean {
+//   return ALL_MARKERS.some(
+//     (marker) => content.includes(marker.start) || content.includes(marker.end)
+//   );
+// }
